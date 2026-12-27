@@ -1,6 +1,8 @@
 package com.irrestritos.bloqueio
 
 import android.app.Activity
+import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -43,10 +45,25 @@ class MainActivity : Activity() {
             text = "Abrir Acessibilidade"
             setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
         }
+        val icone = ComponentName(this, "$packageName.Icone")
+        val ocultar = Switch(this).apply {
+            text = "Ocultar ícone da gaveta"
+            textSize = 20f
+            isChecked = packageManager.getComponentEnabledSetting(icone) ==
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            setOnCheckedChangeListener { _, v ->
+                packageManager.setComponentEnabledSetting(
+                    icone,
+                    if (v) PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                    else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
+                    PackageManager.DONT_KILL_APP
+                )
+            }
+        }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(48, 160, 48, 48)
-            listOf(status, chave, rotulo, barra, botao).forEach { addView(it) }
+            listOf(status, chave, rotulo, barra, botao, ocultar).forEach { addView(it) }
         })
     }
 
