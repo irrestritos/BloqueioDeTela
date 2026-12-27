@@ -1,6 +1,7 @@
 package com.irrestritos.bloqueio
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
